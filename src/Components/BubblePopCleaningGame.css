@@ -1,0 +1,63 @@
+/* 🫧 BUBBLES - responsiv storlek */
+.bubble {
+  position: absolute;
+  bottom: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 1px solid black;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: floatUp 6s linear forwards;
+}
+
+@media (min-width: 640px) {
+  .bubble {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (min-width: 768px) {
+  .bubble {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* 🧨 Popped animation */
+.bubble.popped {
+  animation: pop 0.3s ease forwards;
+}
+
+/* 🧠 OVERLAYS: TASK + RESULT */
+.task-overlay,
+.result-screen {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: smokewhite;
+  font-size: 1.25rem;
+  z-index: 1000;
+  text-align: center;
+}
+
+/* 🎈 ANIMATIONS */
+@keyframes floatUp {
+  from {
+    bottom: -10;
+  }
+  to {
+    bottom: 110%;
+  }
+}
+
+@keyframes pop {
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
